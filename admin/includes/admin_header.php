@@ -14,7 +14,7 @@ $isLoggedIn = isset($_SESSION['admin']);
     <a href="gamelists.php">Games List</a>
     <a href="insert_game.php">Insert Game</a>
     <a href="genre.php">Genre</a>
-    <!-- <a href="create_genre.php">Insert Genre</a> -->
+    <a href="sales_analytics.php">Sales Analytics</a>
     <a href="users.php">Users</a>
     <a href="logout.php" onclick="return confirm('Are you sure?')">Logout</a>
 </nav>

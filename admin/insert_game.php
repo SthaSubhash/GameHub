@@ -35,10 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php
 $genres = $pdo->query("SELECT * FROM genres")->fetchAll();
 ?>
-
+<br>
 <h2>
   <center>Insert Game</center>
 </h2>
+<div style="margin-left: 200px; width: 70%;">
 <form method="POST" enctype="multipart/form-data">
   <label>Title: <input name="title" required></label><br><br>
   <label>Developer: <input name="developer" required></label><br><br>
@@ -64,3 +65,4 @@ $genres = $pdo->query("SELECT * FROM genres")->fetchAll();
   <label>Image: <input type="file" name="image" required></label><br><br>
   <button type="submit">Insert</button>
 </form>
+</div>

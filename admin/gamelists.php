@@ -10,7 +10,7 @@ $games = $stmt->fetchAll();
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/scripts.js" defer></script>
 </head>
-
+<br>
 <h2><center>Games List</center></h2>
 <table border="1">
     <tr>

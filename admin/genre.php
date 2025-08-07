@@ -14,7 +14,7 @@ $genres = $stmt->fetchAll();
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/scripts.js" defer></script>
 </head>
-
+<br>
 <h2><center>Genre List</center></h2>
 <center><a href="create_genre.php" class="button large-button" style="width: fit-content;">Insert Genre</a></center>
 <table border="1">

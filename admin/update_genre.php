@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/scripts.js" defer></script>
 </head>
-
+<br>
 <h2><center>Update Genre</center></h2>
 <form method="POST">
     <label>Genre Name: <input name="gname" value="<?= htmlspecialchars($genre['name']) ?>"></label><br><br>

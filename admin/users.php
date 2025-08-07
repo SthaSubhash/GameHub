@@ -9,7 +9,7 @@ $users = $pdo->query("SELECT * FROM users")->fetchAll();
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/scripts.js" defer></script>
 </head>
-
+<br>
 <h2><center>Users</center></h2>
 <table border="1">
     <tr>

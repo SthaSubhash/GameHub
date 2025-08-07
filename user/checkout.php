@@ -11,7 +11,7 @@ $userId = $_SESSION['user']['id'];
 
 // ✅ Step 1: Get cart games for the current user
 $stmt = $pdo->prepare("
-    SELECT g.id, g.Title
+    SELECT g.id, g.Title, g.price
     FROM cart c
     JOIN games g ON c.game_id = g.id
     WHERE c.user_id = ?
@@ -25,16 +25,26 @@ if (count($games) === 0) {
     exit;
 }
 
-// ✅ Step 3: Prepare insert & delete statements
-$insertStmt = $pdo->prepare("INSERT INTO purchases (receipt_id, user_id, game_id, purchased_at) VALUES (?, ?, ?, NOW())");
+// ✅ Step 3: Prepare insert & delete statements (now includes price!)
+$insertStmt = $pdo->prepare("
+    INSERT INTO purchases (receipt_id, user_id, game_id, price, purchased_at) 
+    VALUES (?, ?, ?, ?, NOW())
+");
 $deleteStmt = $pdo->prepare("DELETE FROM cart WHERE user_id = ? AND game_id = ?");
 
 // ✅ Step 4: Process each game
-foreach ($games as $game) {
-    if (!isset($game['id'])) continue; // Skip if missing
+$receiptId = uniqid('order_'); // Generate once for the whole transaction
 
-    $receiptId = uniqid('order_');
-    $insertStmt->execute([$receiptId, $userId, $game['id']]);
+foreach ($games as $game) {
+    if (!isset($game['id'])) continue;
+
+    $insertStmt->execute([
+        $receiptId,
+        $userId,
+        $game['id'],
+        $game['price']  // 💰 Save the price at the time of purchase
+    ]);
+
     $deleteStmt->execute([$userId, $game['id']]);
 }
 
